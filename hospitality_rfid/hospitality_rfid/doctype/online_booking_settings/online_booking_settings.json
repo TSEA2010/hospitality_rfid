@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 15:20:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "page_title",
+  "intro_text",
+  "cb1",
+  "notify_email",
+  "send_guest_emails",
+  "sb_rules",
+  "max_nights",
+  "max_advance_days",
+  "cb2",
+  "require_email",
+  "require_phone",
+  "show_prices",
+  "allow_agent_links",
+  "sb_embed",
+  "allowed_domains",
+  "sb_terms",
+  "terms"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable public booking page (/book)"
+  },
+  {
+   "default": "Book your stay",
+   "fieldname": "page_title",
+   "fieldtype": "Data",
+   "label": "Page Title"
+  },
+  {
+   "default": "Choose your dates, pick a room and send your request. We confirm by email or phone.",
+   "fieldname": "intro_text",
+   "fieldtype": "Small Text",
+   "label": "Intro Text"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Front desk / reservations inbox that gets every new request",
+   "fieldname": "notify_email",
+   "fieldtype": "Data",
+   "label": "Notify Email"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_guest_emails",
+   "fieldtype": "Check",
+   "label": "Email guests (request received, confirmed, declined)"
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "default": "30",
+   "fieldname": "max_nights",
+   "fieldtype": "Int",
+   "label": "Max Nights per Booking"
+  },
+  {
+   "default": "365",
+   "fieldname": "max_advance_days",
+   "fieldtype": "Int",
+   "label": "Book up to (days ahead)"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_email",
+   "fieldtype": "Check",
+   "label": "Require Guest Email"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_phone",
+   "fieldtype": "Check",
+   "label": "Require Guest Phone"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_prices",
+   "fieldtype": "Check",
+   "label": "Show Prices"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_agent_links",
+   "fieldtype": "Check",
+   "label": "Allow agent links (/book?agent=CODE)"
+  },
+  {
+   "fieldname": "sb_embed",
+   "fieldtype": "Section Break",
+   "label": "Websites allowed to embed the page"
+  },
+  {
+   "description": "One per line, e.g. https://www.myhotel.co.ke . These sites can show /book inside an iframe. Leave empty to allow only this site.",
+   "fieldname": "allowed_domains",
+   "fieldtype": "Small Text",
+   "label": "Allowed Domains"
+  },
+  {
+   "fieldname": "sb_terms",
+   "fieldtype": "Section Break",
+   "label": "Terms"
+  },
+  {
+   "default": "Booking requests are confirmed by the hotel. Payment is made at the hotel unless agreed otherwise.",
+   "fieldname": "terms",
+   "fieldtype": "Small Text",
+   "label": "Booking Terms"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-11 15:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality RFID",
+ "name": "Online Booking Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Hospitality Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Frontdesk Supervisor",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

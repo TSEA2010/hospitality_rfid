@@ -1,0 +1,2 @@
+# Only needed for the pcsc adapter:
+# pyscard>=2.0

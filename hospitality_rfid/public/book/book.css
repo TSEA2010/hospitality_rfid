@@ -1,0 +1,34 @@
+body { background: var(--bg); }
+body.embed { background: transparent; }
+.bk-top { background: var(--ink); color: #fff; }
+.bk-top-in { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+.bk-top img { width: 36px; height: 36px; border-radius: 8px; background: #fff; object-fit: contain; }
+.bk-mark { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: var(--brass); color: var(--ink); font-weight: 800; }
+.bk-name { font-weight: 650; font-size: 16px; }
+.bk-link { margin-left: auto; color: var(--brass) !important; font-size: 13px; }
+.bk-wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; }
+body.embed .bk-wrap { padding: 12px; }
+.bk-hero h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.01em; }
+.bk-hero p { color: var(--muted); margin: 0 0 18px; }
+.bk-search { display: grid; grid-template-columns: 1.2fr 1.2fr .7fr .7fr 1fr; gap: 12px; align-items: end; }
+.bk-agent { display: inline-block; margin-bottom: 12px; font-size: 12.5px; padding: 3px 10px; border-radius: 20px; background: var(--brass-soft); color: var(--brass-2); font-weight: 600; }
+.rt { display: grid; grid-template-columns: 1fr 210px; gap: 18px; padding: 18px; }
+.rt h3 { margin: 0 0 4px; font-size: 18px; }
+.rt .desc { margin-top: 6px; color: var(--text); }
+.opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; margin-top: 8px; cursor: pointer; }
+.opt:hover, .opt.on { border-color: var(--brass); background: var(--brass-soft); }
+.opt .p { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+.opt .p small { display: block; color: var(--muted); }
+.rt-side { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; text-align: right; }
+.rt-side .tot { font-size: 22px; font-weight: 750; }
+.steps { display: flex; gap: 6px; margin-bottom: 16px; font-size: 12.5px; color: var(--muted); }
+.steps span.on { color: var(--text); font-weight: 650; }
+.done { text-align: center; padding: 36px 20px; }
+.done .ref { font-size: 26px; font-weight: 800; letter-spacing: .04em; margin: 8px 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 760px) {
+	.bk-search { grid-template-columns: 1fr 1fr; }
+	.bk-search .go { grid-column: 1 / -1; }
+	.rt { grid-template-columns: 1fr; }
+	.rt-side { text-align: left; }
+}

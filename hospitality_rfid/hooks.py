@@ -1,279 +1,84 @@
 app_name = "hospitality_rfid"
-app_title = "Hospitality Rfid"
+app_title = "Hospitality RFID"
 app_publisher = "TSEA"
 app_description = "RFID hotel door-lock key cards for erpnext_hospitality_core"
 app_email = "josphat.musomba@tsea.co.ke"
 app_license = "gpl-2.0"
 
-# Apps
-# ------------------
+required_apps = ["frappe", "erpnext", "hospitality_core"]
 
-# required_apps = []
+# Shared front-desk helpers (issue / read / erase dialogs)
+app_include_js = ["/assets/hospitality_rfid/js/rfid_keycards.js"]
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "hospitality_rfid",
-# 		"logo": "/assets/hospitality_rfid/logo.png",
-# 		"title": "Hospitality Rfid",
-# 		"route": "/hospitality_rfid",
-# 		"has_permission": "hospitality_rfid.api.permission.has_app_permission",
-# 	}
-# ]
+doctype_js = {
+	"Hotel Reservation": "public/js/hotel_reservation_rfid.js",
+	"RFID Encoder": "public/js/rfid_encoder.js",
+	"Room Key Card": "public/js/room_key_card.js",
+}
 
-# The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
-# Manage Dock on a developer-mode site and press Export to App, and it is written to
-# `hospitality_rfid/dock/hospitality_rfid/hospitality_rfid.json` for git to carry. An app that ships none has no
-# rail: its sidebar gets a switcher in the header instead.
-#
-# A companion app, one that extends a host app rather than standing on its own, says so with
-# `mount_on` on that same record, and its entries are appended to the host's rail. Mounting keeps
-# the companion off the apps screen, so it takes precedence over any add_to_apps_screen above.
+doctype_list_js = {
+	"Room Key Card": "public/js/room_key_card_list.js",
+	"RFID Encode Job": "public/js/rfid_encode_job_list.js",
+}
 
-# Includes in <head>
-# ------------------
+# hospitality_core changes reservation status with db_set / frappe.db.set_value
+# (check-out, cancel, room move), so doc_events never fire for those transitions.
+# We wrap the whitelisted endpoints the front desk actually calls instead.
+_HR = "hospitality_core.hospitality_core.doctype.hotel_reservation.hotel_reservation"
+override_whitelisted_methods = {
+	f"{_HR}.check_out_guest": "hospitality_rfid.api.overrides.check_out_guest",
+	f"{_HR}.cancel_reservation": "hospitality_rfid.api.overrides.cancel_reservation",
+	"hospitality_core.hospitality_core.api.room_move.process_room_move": "hospitality_rfid.api.overrides.process_room_move",
+	"hospitality_core.hospitality_core.api.reservation.get_room_rate": "hospitality_rfid.pricing.get_room_rate",
+	"hospitality_core.hospitality_core.api.invoicing.create_invoice_from_folio": "hospitality_rfid.billing.create_invoice_from_folio",
+}
 
-# include js, css files in header of desk.html
-# app_include_css = "/assets/hospitality_rfid/css/hospitality_rfid.css"
-# app_include_js = "/assets/hospitality_rfid/js/hospitality_rfid.js"
+# hospitality_core bug: controller class name doesn't match the DocType name
+override_doctype_class = {
+	"Lost and Found Item": "hospitality_rfid.overrides.lost_and_found.LostandFoundItem",
+	# board-based pricing on check-in + board validation
+	"Hotel Reservation": "hospitality_rfid.overrides.hotel_reservation.HotelReservation",
+}
 
-# include js, css files in header of web template
-# web_include_css = "/assets/hospitality_rfid/css/hospitality_rfid.css"
-# web_include_js = "/assets/hospitality_rfid/js/hospitality_rfid.js"
+# board pricing: give hospitality_core's get_rate() the reservation's board (see pricing.py)
+before_request = ["hospitality_rfid.pricing.apply_patches"]
+before_job = ["hospitality_rfid.pricing.apply_patches"]
 
-# include custom scss in every website theme (without file extension ".scss")
-# website_theme_scss = "hospitality_rfid/public/scss/website"
+doc_events = {
+	"Hotel Reservation": {
+		# Extending / shortening a stay changes the departure date via a normal save
+		"on_update": "hospitality_rfid.api.events.reservation_on_update",
+	},
+	# folio billing: submit the invoice when a folio is closed by hand
+	"Guest Folio": {"on_update": "hospitality_rfid.billing.guest_folio_on_update"},
+	# a payment after the invoice is submitted is allocated to it
+	"Payment Entry": {"before_validate": "hospitality_rfid.billing.payment_entry_before_validate"},
+}
 
-# include js, css files in header of web form
-# webform_include_js = {"doctype": "public/js/doctype.js"}
-# webform_include_css = {"doctype": "public/css/doctype.css"}
+scheduler_events = {
+	"cron": {
+		# every 5 minutes: expire cards, fail stale jobs, mark encoders offline
+		"*/5 * * * *": ["hospitality_rfid.api.tasks.housekeeping"],
+	},
+}
 
-# include js in page
-# page_js = {"page" : "public/js/file.js"}
+# booking agents land on their portal after login
+role_home_page = {"Booking Agent": "agent-booking"}
 
-# include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
-# doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
-# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
-# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
+# Front Office console (receptionist UI): /front-office
+website_route_rules = [
+	{"from_route": "/front-office", "to_route": "front_office"},
+	{"from_route": "/front-office/<path:app_path>", "to_route": "front_office"},
+	# booking agents (website users with the Booking Agent role)
+	{"from_route": "/agent-booking", "to_route": "agent_booking"},
+	# public booking engine (no login); /book?agent=CODE credits an agent
+	{"from_route": "/book", "to_route": "book"},
+]
 
-# Svg Icons
-# ------------------
-# include app icons in desk
-# app_include_icons = "hospitality_rfid/public/icons.svg"
+# let the websites listed in Online Booking Settings embed /book in an iframe
+after_request = ["hospitality_rfid.api.online_booking.after_request"]
 
-# Home Pages
-# ----------
+after_install = "hospitality_rfid.install.after_install"
+after_migrate = "hospitality_rfid.install.after_migrate"
 
-# application home page (will override Website Settings)
-# home_page = "login"
-
-# website user home page (by Role)
-# role_home_page = {
-# 	"Role": "home_page"
-# }
-
-# Generators
-# ----------
-
-# automatically create page for each record of this doctype
-# website_generators = ["Web Page"]
-
-# automatically load and sync documents of this doctype from downstream apps
-# importable_doctypes = [doctype_1]
-
-# Jinja
-# ----------
-
-# add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "hospitality_rfid.utils.jinja_methods",
-# 	"filters": "hospitality_rfid.utils.jinja_filters"
-# }
-
-# Installation
-# ------------
-
-# before_install = "hospitality_rfid.install.before_install"
-# after_install = "hospitality_rfid.install.after_install"
-
-# Uninstallation
-# ------------
-
-# before_uninstall = "hospitality_rfid.uninstall.before_uninstall"
-# after_uninstall = "hospitality_rfid.uninstall.after_uninstall"
-
-# Integration Setup
-# ------------------
-# To set up dependencies/integrations with other apps
-# Name of the app being installed is passed as an argument
-
-# before_app_install = "hospitality_rfid.utils.before_app_install"
-# after_app_install = "hospitality_rfid.utils.after_app_install"
-
-# Integration Cleanup
-# -------------------
-# To clean up dependencies/integrations with other apps
-# Name of the app being uninstalled is passed as an argument
-
-# before_app_uninstall = "hospitality_rfid.utils.before_app_uninstall"
-# after_app_uninstall = "hospitality_rfid.utils.after_app_uninstall"
-
-# Build
-# ------------------
-# To hook into the build process
-
-# after_build = "hospitality_rfid.build.after_build"
-
-# To hook into the build process of other apps
-# The list of apps being built is passed as an argument
-
-# after_app_build = "hospitality_rfid.build.after_app_build"
-
-# Desk Notifications
-# ------------------
-# See frappe.core.notifications.get_notification_config
-
-# notification_config = "hospitality_rfid.notifications.get_notification_config"
-
-# Awesome Bar
-# -----------
-# Extra search results: list of dicts with label, description, route, index.
-# route: ["List", "ToDo"], "/desk/docs/some/page", or "https://example.com"
-# awesomebar_search = ["hospitality_rfid.search.awesomebar_results"]
-
-# Permissions
-# -----------
-# Permissions evaluated in scripted ways
-
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
-
-# Document Events
-# ---------------
-# Hook on document methods and events
-
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
-
-# Scheduled Tasks
-# ---------------
-
-# scheduler_events = {
-# 	"all": [
-# 		"hospitality_rfid.tasks.all"
-# 	],
-# 	"daily": [
-# 		"hospitality_rfid.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"hospitality_rfid.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"hospitality_rfid.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"hospitality_rfid.tasks.monthly"
-# 	],
-# }
-
-# Testing
-# -------
-
-# before_tests = "hospitality_rfid.install.before_tests"
-
-# Extend DocType Class
-# ------------------------------
-#
-# Specify custom mixins to extend the standard doctype controller.
-# extend_doctype_class = {
-# 	"Task": "hospitality_rfid.custom.task.CustomTaskMixin"
-# }
-
-# Overriding Methods
-# ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "hospitality_rfid.event.get_events"
-# }
-#
-# each overriding function accepts a `data` argument;
-# generated from the base implementation of the doctype dashboard,
-# along with any modifications made in other Frappe apps
-# override_doctype_dashboards = {
-# 	"Task": "hospitality_rfid.task.get_dashboard_data"
-# }
-
-# exempt linked doctypes from being automatically cancelled
-#
-# auto_cancel_exempted_doctypes = ["Auto Repeat"]
-
-# Ignore links to specified DocTypes when deleting documents
-# -----------------------------------------------------------
-
-# ignore_links_on_delete = ["Communication", "ToDo"]
-
-# Request Events
-# ----------------
-# before_request = ["hospitality_rfid.utils.before_request"]
-# after_request = ["hospitality_rfid.utils.after_request"]
-
-# Job Events
-# ----------
-# before_job = ["hospitality_rfid.utils.before_job"]
-# after_job = ["hospitality_rfid.utils.after_job"]
-
-# User Data Protection
-# --------------------
-
-# user_data_fields = [
-# 	{
-# 		"doctype": "{doctype_1}",
-# 		"filter_by": "{filter_by}",
-# 		"redact_fields": ["{field_1}", "{field_2}"],
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_2}",
-# 		"filter_by": "{filter_by}",
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_3}",
-# 		"strict": False,
-# 	},
-# 	{
-# 		"doctype": "{doctype_4}"
-# 	}
-# ]
-
-# Authentication and authorization
-# --------------------------------
-
-# auth_hooks = [
-# 	"hospitality_rfid.auth.validate"
-# ]
-
-# Automatically update python controller files with type annotations for this app.
-# export_python_type_annotations = True
-
-# default_log_clearing_doctypes = {
-# 	"Logging DocType Name": 30  # days to retain logs
-# }
-
-# Translation
-# ------------
-# List of apps whose translatable strings should be excluded from this app's translations.
-# ignore_translatable_strings_from = []
-
+fixtures = []

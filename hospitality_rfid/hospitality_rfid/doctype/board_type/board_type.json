@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:board_type_name",
+ "creation": "2026-11-10 23:40:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "board_type_name",
+  "description",
+  "includes_breakfast",
+  "includes_lunch",
+  "includes_dinner"
+ ],
+ "fields": [
+  {
+   "fieldname": "board_type_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Board Type Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "default": "0",
+   "fieldname": "includes_breakfast",
+   "fieldtype": "Check",
+   "label": "Includes Breakfast"
+  },
+  {
+   "default": "0",
+   "fieldname": "includes_lunch",
+   "fieldtype": "Check",
+   "label": "Includes Lunch"
+  },
+  {
+   "default": "0",
+   "fieldname": "includes_dinner",
+   "fieldtype": "Check",
+   "label": "Includes Dinner"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-10 23:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality RFID",
+ "name": "Board Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Hospitality Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Hospitality User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "board_type_name",
+ "track_changes": 0
+}

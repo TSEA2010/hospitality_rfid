@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Agent Booking · {{ hotel_name }}</title>
+	<link rel="icon" href="{{ brand_logo or 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23c08a3e%22/%3E%3C/svg%3E' }}">
+	<link rel="stylesheet" href="/assets/hospitality_rfid/front_office/fo.css?v={{ asset_version }}">
+	<style>
+		body { background: var(--bg); }
+		.ag-top { background: var(--ink); color: #fff; }
+		.ag-top-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+		.ag-top .fo-brand-mark { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--brass); color: var(--ink); font-weight: 800; }
+		.ag-top img { width: 34px; height: 34px; border-radius: 8px; background: #fff; object-fit: contain; }
+		.ag-top .who { margin-left: auto; text-align: right; font-size: 13px; color: var(--side-text); }
+		.ag-top .who b { color: #fff; display: block; }
+		.ag-top a { color: var(--brass); }
+		.ag-wrap { max-width: 1100px; margin: 0 auto; padding: 22px 20px 60px; }
+		.rt-card { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 16px 18px; }
+		.rt-card h3 { margin: 0 0 4px; font-size: 17px; }
+		.board-opt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; cursor: pointer; }
+		.board-opt:hover, .board-opt.on { border-color: var(--brass); background: var(--brass-soft); }
+		.board-opt .p { margin-left: auto; text-align: right; font-variant-numeric: tabular-nums; }
+		.board-opt .p small { display: block; color: var(--muted); }
+		@media (max-width: 700px) { .rt-card { grid-template-columns: 1fr; } }
+	</style>
+	<script>window.frappe = window.frappe || {};</script>
+	<!-- csrf_token -->
+</head>
+<body>
+<header class="ag-top"><div class="ag-top-in">
+	{% if brand_logo %}<img src="{{ brand_logo }}" alt="">{% else %}<span class="fo-brand-mark">{{ (hotel_name or "H")[0] }}</span>{% endif %}
+	<div><div style="font-weight:650">{{ hotel_name }}</div><div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)">Agent Booking</div></div>
+	<div class="who">{% if agent %}<b>{{ agent.agent_name }}</b>{% endif %}<a href="#" id="ag-logout">Log out</a></div>
+</div></header>
+<main class="ag-wrap" id="ag-main">
+	{% if not allowed %}
+	<div class="alert alert-err">Your login is not linked to an active booking agent account. Please contact the hotel.</div>
+	{% else %}<div class="fo-loading">Loading…</div>{% endif %}
+</main>
+<div id="fo-modal-root"></div>
+<div class="fo-toasts" id="fo-toasts"></div>
+<script>document.getElementById("ag-logout").onclick = async (e) => { e.preventDefault(); await fetch("/api/method/logout", {credentials: "same-origin"}); location.href = "/login"; };</script>
+{% if allowed %}<script src="/assets/hospitality_rfid/agent/agent.js?v={{ asset_version }}"></script>{% endif %}
+</body>
+</html>

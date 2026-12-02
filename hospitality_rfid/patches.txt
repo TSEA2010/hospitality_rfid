@@ -1,6 +1,8 @@
 [pre_model_sync]
-# Patches added in this section will be executed before doctypes are migrated
-# Read docs to understand patches: https://frappeframework.com/docs/v14/user/en/database-migrations
+hospitality_rfid.patches.v0_3.adopt_board_rate_doctypes
 
 [post_model_sync]
-# Patches added in this section will be executed after doctypes are migrated
+hospitality_rfid.patches.v0_2.add_front_office_link
+hospitality_rfid.patches.v0_2.grant_front_office_permissions
+hospitality_rfid.patches.v0_3.seed_board_types
+hospitality_rfid.patches.v0_6.online_booking_defaults

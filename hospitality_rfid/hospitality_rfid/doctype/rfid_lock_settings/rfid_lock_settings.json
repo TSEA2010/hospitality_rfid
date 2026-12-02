@@ -1,0 +1,171 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-07 21:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "auto_prompt_on_check_in",
+  "default_cards_per_check_in",
+  "max_cards_per_reservation",
+  "cb1",
+  "default_checkout_time",
+  "grace_minutes",
+  "sb_flow",
+  "revoke_on_check_out",
+  "revoke_on_cancel",
+  "prompt_on_room_move",
+  "cb2",
+  "warn_unreturned_cards",
+  "allow_pre_encode_on_arrival_day",
+  "sb_agent",
+  "job_timeout_seconds",
+  "queued_job_expiry_minutes",
+  "cb3",
+  "encoder_offline_after_seconds"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable RFID Key Cards"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_prompt_on_check_in",
+   "fieldtype": "Check",
+   "label": "Prompt to Issue Cards on Check-In"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_cards_per_check_in",
+   "fieldtype": "Int",
+   "label": "Default Cards per Check-In"
+  },
+  {
+   "default": "4",
+   "fieldname": "max_cards_per_reservation",
+   "fieldtype": "Int",
+   "label": "Max Active Cards per Reservation"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "12:00",
+   "description": "24-hour HH:MM, e.g. 12:00",
+   "fieldname": "default_checkout_time",
+   "fieldtype": "Data",
+   "label": "Card Expiry Time on Departure Date"
+  },
+  {
+   "default": "60",
+   "description": "Added to the expiry time so late check-outs are not locked out.",
+   "fieldname": "grace_minutes",
+   "fieldtype": "Int",
+   "label": "Grace Minutes After Expiry Time"
+  },
+  {
+   "fieldname": "sb_flow",
+   "fieldtype": "Section Break",
+   "label": "Front Desk Flow"
+  },
+  {
+   "default": "1",
+   "fieldname": "revoke_on_check_out",
+   "fieldtype": "Check",
+   "label": "Deactivate Cards on Check-Out"
+  },
+  {
+   "default": "1",
+   "fieldname": "revoke_on_cancel",
+   "fieldtype": "Check",
+   "label": "Deactivate Cards on Cancel"
+  },
+  {
+   "default": "1",
+   "fieldname": "prompt_on_room_move",
+   "fieldtype": "Check",
+   "label": "Prompt to Re-Issue Cards on Room Move"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "warn_unreturned_cards",
+   "fieldtype": "Check",
+   "label": "Warn About Unreturned Cards on Check-Out"
+  },
+  {
+   "default": "0",
+   "fieldname": "allow_pre_encode_on_arrival_day",
+   "fieldtype": "Check",
+   "label": "Allow Encoding for Reserved Guests Arriving Today"
+  },
+  {
+   "fieldname": "sb_agent",
+   "fieldtype": "Section Break",
+   "label": "Encoder Agents"
+  },
+  {
+   "default": "90",
+   "description": "A job still Processing after this long is marked Failed.",
+   "fieldname": "job_timeout_seconds",
+   "fieldtype": "Int",
+   "label": "Job Timeout (seconds)"
+  },
+  {
+   "default": "10",
+   "fieldname": "queued_job_expiry_minutes",
+   "fieldtype": "Int",
+   "label": "Expire Unclaimed Jobs After (minutes)"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "encoder_offline_after_seconds",
+   "fieldtype": "Int",
+   "label": "Mark Encoder Offline After (seconds)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-07 22:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Hospitality RFID",
+ "name": "RFID Lock Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Frontdesk Supervisor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

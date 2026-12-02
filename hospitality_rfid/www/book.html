@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Book · {{ hotel_name }}</title>
+	<link rel="icon" href="{{ brand_logo or 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23c08a3e%22/%3E%3C/svg%3E' }}">
+	<link rel="stylesheet" href="/assets/hospitality_rfid/front_office/fo.css?v={{ asset_version }}">
+	<link rel="stylesheet" href="/assets/hospitality_rfid/book/book.css?v={{ asset_version }}">
+	<script>window.frappe = window.frappe || {};</script>
+	<!-- csrf_token -->
+</head>
+<body class="{{ 'embed' if embed else '' }}">
+{% if not embed %}
+<header class="bk-top"><div class="bk-top-in">
+	{% if brand_logo %}<img src="{{ brand_logo }}" alt="">{% else %}<span class="bk-mark">{{ (hotel_name or "H")[0] }}</span>{% endif %}
+	<div class="bk-name">{{ hotel_name }}</div>
+	<a href="#" id="bk-lookup-link" class="bk-link">Check my booking</a>
+</div></header>
+{% endif %}
+<main class="bk-wrap" id="bk-main"><div class="fo-loading"><span class="spin"></span></div></main>
+<div id="fo-modal-root"></div>
+<div class="fo-toasts" id="fo-toasts"></div>
+<script src="/assets/hospitality_rfid/book/book.js?v={{ asset_version }}"></script>
+</body>
+</html>
